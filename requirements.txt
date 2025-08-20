@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic        # optional for migrations
+pydantic
+scrapy
+selenium
+scrapy-selenium==0.0.7   # or implement custom middleware below
+APScheduler
+python-dotenv
+aiofiles
+requests

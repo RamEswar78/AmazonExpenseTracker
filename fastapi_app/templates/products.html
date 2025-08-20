@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Amazon Price Tracker</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 30px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background: #4caf50;
+        color: white;
+      }
+      tr:hover {
+        background-color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tracked Amazon Products</h1>
+    <h2>Start Crawl</h2>
+    <form method="post" action="/start-crawl">
+      <label>Product URL: <input type="text" name="url" /></label>
+      <br />
+      <label>OR ASIN: <input type="text" name="asin" /></label>
+      <br />
+      <button type="submit">Start Crawl</button>
+    </form>
+
+    <h2>Schedule Crawl</h2>
+    <form method="post" action="/schedule">
+      <label>ASIN: <input type="text" name="asin" required /></label>
+      <br />
+      <label
+        >Interval (minutes):
+        <input type="number" name="interval_minutes" min="1" required
+      /></label>
+      <br />
+      <button type="submit">Schedule</button>
+    </form>
+
+    <h2>Set Price Alert</h2>
+    <form method="post" action="/set-alert">
+      <label>ASIN: <input type="text" name="asin" required /></label>
+      <br />
+      <label
+        >Estimated Price:
+        <input type="number" step="0.01" name="estimated_price" required
+      /></label>
+      <br />
+      <label>Email: <input type="email" name="email" required /></label>
+      <br />
+      <button type="submit">Set Alert</button>
+    </form>
+    <table>
+      <thead>
+        <tr>
+          <th>ASIN</th>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Currency</th>
+          <th>Last Updated</th>
+          <th>URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p.asin }}</td>
+          <td>{{ p.title }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.currency }}</td>
+          <td>{{ p.timestamp }}</td>
+          <td><a href="{{ p.url }}" target="_blank">Link</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
